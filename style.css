@@ -1,3 +1,8 @@
+cd ~/Desktop
+mkdir -p stellarecho-pro
+cd stellarecho-pro
+rm -f style.css
+cat > style.css << 'CSS_EOF'
 /* ===== COSMIC RESET ===== */
 * {
     margin: 0;
@@ -32,6 +37,8 @@ body {
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
+    padding: 0;
+    margin: 0;
 }
 
 body::before {
@@ -48,12 +55,21 @@ body::before {
     z-index: -2;
 }
 
+/* ===== FIX FOR TELEGRAM VIEWPORT ===== */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    height: 100%;
+}
+
 /* ===== CONTAINER ===== */
 .container {
     max-width: 500px;
     margin: 0 auto;
     padding: 20px;
     position: relative;
+    padding-bottom: 60px;
+    min-height: calc(100vh - 60px);
 }
 
 .container::before {
@@ -172,6 +188,10 @@ header::after {
     backdrop-filter: blur(10px);
     position: relative;
     overflow: hidden;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .wallet-status::before {
@@ -232,7 +252,7 @@ header::after {
 /* ===== HERO SECTION ===== */
 .hero {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 40px;
     position: relative;
 }
 
@@ -279,7 +299,7 @@ header::after {
 
 .nft-display {
     position: relative;
-    margin: 20px auto 30px;
+    margin: 30px auto;
     width: 240px;
     height: 240px;
 }
@@ -395,6 +415,7 @@ header::after {
 .hero-title {
     position: relative;
     z-index: 1;
+    margin-bottom: 30px;
 }
 
 .title-icon {
@@ -455,12 +476,13 @@ header::after {
     align-items: center;
     justify-content: center;
     gap: 12px;
-    margin: 25px 0;
+    margin: 30px 0;
     transition: all 0.3s;
     letter-spacing: 1px;
     position: relative;
     overflow: hidden;
     backdrop-filter: blur(10px);
+    z-index: 100;
 }
 
 .btn-glow {
@@ -519,7 +541,7 @@ header::after {
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 25px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
     backdrop-filter: blur(10px);
     box-shadow: 
         0 10px 30px rgba(0, 0, 0, 0.3),
@@ -575,7 +597,6 @@ header::after {
     animation: pulse 1.5s infinite;
 }
 
-/* ... продолжение CSS будет в следующем сообщении ... */
 /* ===== NFT CARD ===== */
 .nft-card {
     background: rgba(30, 32, 50, 0.6);
@@ -834,6 +855,7 @@ header::after {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 15px;
+    margin-top: 20px;
 }
 
 .stat-card {
@@ -845,6 +867,7 @@ header::after {
     gap: 12px;
     border: 1px solid rgba(255, 255, 255, 0.05);
     transition: all 0.3s;
+    min-height: 80px;
 }
 
 .stat-card:hover {
@@ -897,15 +920,16 @@ header::after {
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 25px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
     backdrop-filter: blur(10px);
+    margin-top: 20px;
 }
 
 .actions-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .actions-header h3 {
@@ -930,8 +954,8 @@ header::after {
 .action-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 20px;
+    margin-bottom: 25px;
 }
 
 .action-btn {
@@ -944,6 +968,7 @@ header::after {
     cursor: pointer;
     transition: all 0.3s;
     text-align: left;
+    min-height: 140px;
 }
 
 .action-btn:hover {
@@ -1050,7 +1075,7 @@ header::after {
 
 /* ===== SPECIAL ACTIONS ===== */
 .special-actions {
-    margin-top: 20px;
+    margin-top: 25px;
 }
 
 .special-btn {
@@ -1103,6 +1128,8 @@ header::after {
     border-radius: 20px;
     padding: 25px;
     backdrop-filter: blur(10px);
+    min-height: 600px;
+    position: relative;
 }
 
 .battle-header {
@@ -1134,14 +1161,14 @@ header::after {
     border: 1px solid rgba(255, 85, 85, 0.3);
 }
 
-/* ... продолжение в следующем сообщении ... */
 /* ===== BATTLE ARENA ===== */
 .battle-arena {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 30px 0;
+    margin: 40px 0;
     position: relative;
+    min-height: 300px;
 }
 
 .fighter {
@@ -1302,7 +1329,7 @@ header::after {
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    z-index: 2;
+    z-index: 20;
     text-align: center;
 }
 
@@ -1495,10 +1522,14 @@ header::after {
 
 /* ===== FOOTER ===== */
 footer {
-    margin-top: 40px;
+    margin-top: 50px;
     padding-top: 30px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
     position: relative;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
 }
 
 footer::before {
@@ -1633,7 +1664,7 @@ footer::before {
 /* ===== RESPONSIVE ===== */
 @media (max-width: 480px) {
     .container {
-        padding: 15px;
+        padding: 15px 10px;
     }
     
     .logo h1 {
@@ -1643,6 +1674,7 @@ footer::before {
     .nft-display {
         width: 200px;
         height: 200px;
+        margin: 30px auto;
     }
     
     .attributes-grid {
@@ -1675,11 +1707,24 @@ footer::before {
     .footer-links {
         grid-template-columns: 1fr;
     }
+    
+    .stats, .actions, .battle-screen {
+        margin-bottom: 30px;
+        padding: 20px;
+    }
+    
+    .hero {
+        margin-bottom: 40px;
+    }
+    
+    .btn-connect {
+        margin: 30px 0;
+    }
 }
 
 /* ===== UTILITY CLASSES ===== */
 .hidden {
-    display: none !important;
+    display: none;
 }
 
 .loading {
@@ -1752,14 +1797,23 @@ footer::before {
 
 /* ===== TON CONNECT UI OVERRIDES ===== */
 .ton-connect-button {
-    background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
-    border: none !important;
-    border-radius: 12px !important;
-    font-family: 'Orbitron', sans-serif !important;
-    font-weight: bold !important;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    border-radius: 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
 }
 
 .ton-connect-button:hover {
-    transform: translateY(-2px) !important;
-    box-shadow: 0 10px 25px rgba(0, 224, 255, 0.3) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 224, 255, 0.3);
 }
+CSS_EOF
+
+echo "✅ style.css создан! Теперь залей его на GitHub через веб-интерфейс или:"
+echo ""
+echo "git add style.css"
+echo "git commit -m 'Fixed CSS layout issues'"
+echo "git push origin main"
+echo ""
+echo "Затем обнови бота: @BotFather → stellarecho_game_bot → Menu Button → URL: https://stellarecho-pro.vercel.app"
