@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellar Echo | Cosmic NFT Battle Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 224, 255, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(0, 224, 255, 0.8); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-star"></i>
+                    <div class="pulse-ring"></div>
+                </div>
+                <h1>STELLAR <span class="gradient-text">ECHO</span></h1>
+            </div>
+            <div class="wallet-status" id="walletStatus">
+                <div class="status-indicator"></div>
+                <i class="fas fa-wallet"></i>
+                <span>Connect Wallet</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="cosmic-bg">
+                    <div class="nebula nebula-1"></div>
+                    <div class="nebula nebula-2"></div>
+                </div>
+                <div class="nft-display">
+                    <div class="nft-frame">
+                        <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=400&h=400&fit=crop&crop=center" 
+                             alt="Cosmic Entity" 
+                             class="nft-preview"
+                             id="nftImage">
+                        <div class="nft-glow"></div>
+                        <div class="rarity-badge legendary">
+                            <i class="fas fa-gem"></i> LEGENDARY
+                        </div>
+                    </div>
+                    <div class="particles">
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                        <div class="particle"></div>
+                    </div>
+                </div>
+                
+                <div class="hero-title">
+                    <div class="title-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <h2><span class="highlight">COSMIC ENTITY</span> DETECTED</h2>
+                    <p class="subtitle">Your NFT is a living starborn warrior in the quantum arena</p>
+                </div>
+            </section>
+
+            <section class="stats" id="statsSection" style="display: none;">
+                <div class="stats-header">
+                    <h3><i class="fas fa-user-astronaut"></i> ECHO PROFILE</h3>
+                    <div class="online-status">
+                        <div class="status-dot"></div>
+                        <span>Online</span>
+                    </div>
+                </div>
+                
+                <div class="nft-card">
+                    <div class="nft-header">
+                        <h4 id="nftName">Nebula Wraith</h4>
+                        <div class="id-badge">#0420</div>
+                    </div>
+                    
+                    <div class="attributes-grid">
+                        <div class="attribute">
+                            <div class="attr-icon power">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="attr-info">
+                                <div class="attr-name">Quantum Power</div>
+                                <div class="attr-value" id="power">87</div>
+                                <div class="attr-bar">
+                                    <div class="attr-fill" style="width: 87%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="attribute">
+                            <div class="attr-icon speed">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="attr-info">
+                                <div class="attr-name">Celestial Speed</div>
+                                <div class="attr-value" id="speed">94</div>
+                                <div class="attr-bar">
+                                    <div class="attr-fill" style="width: 94%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="attribute">
+                            <div class="attr-icon wisdom">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="attr-info">
+                                <div class="attr-name">Cosmic Wisdom</div>
+                                <div class="attr-value" id="wisdom">76</div>
+                                <div class="attr-bar">
+                                    <div class="attr-fill" style="width: 76%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resources">
+                    <div class="resource energy">
+                        <div class="resource-header">
+                            <div class="resource-icon">
+                                <i class="fas fa-atom"></i>
+                            </div>
+                            <div class="resource-info">
+                                <div class="resource-name">Quantum Energy</div>
+                                <div class="resource-value" id="energyValue">342/500</div>
+                            </div>
+                            <div class="resource-timer">
+                                <i class="fas fa-clock"></i> 12m
+                            </div>
+                        </div>
+                        <div class="resource-bar">
+                            <div class="resource-fill" id="energyFill" style="width: 68%"></div>
+                            <div class="resource-glow"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="resource xp">
+                        <div class="resource-header">
+                            <div class="resource-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="resource-info">
+                                <div class="resource-name">Stellar XP</div>
+                                <div class="resource-value" id="xpValue">2,840/3,200</div>
+                            </div>
+                            <div class="level-badge">
+                                <i class="fas fa-rocket"></i> <span id="level">24</span>
+                            </div>
+                        </div>
+                        <div class="resource-bar">
+                            <div class="resource-fill" id="xpFill" style="width: 89%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="winsValue">142</div>
+                            <div class="stat-label">Victories</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="stardustValue">8.4K</div>
+                            <div class="stat-label">Stardust</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-ranking-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">#87</div>
+                            <div class="stat-label">Global Rank</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <button class="btn-connect" id="connectButton">
+                <div class="btn-glow"></div>
+                <i class="fas fa-plug"></i>
+                <span>CONNECT TON WALLET</span>
+                <div class="btn-particles">
+                    <div class="particle"></div>
+                    <div class="particle"></div>
+                </div>
+            </button>
+
+            <div class="actions" id="actionsSection" style="display: none;">
+                <div class="actions-header">
+                    <h3><i class="fas fa-gamepad"></i> COSMIC ARENA</h3>
+                    <div class="actions-counter">
+                        <i class="fas fa-bolt"></i>
+                        <span id="battlesLeft">5 battles today</span>
+                    </div>
+                </div>
+                
+                <div class="action-grid">
+                    <button class="action-btn battle" id="battleBtn">
+                        <div class="action-glow"></div>
+                        <div class="action-icon">
+                            <i class="fas fa-fist-raised"></i>
+                        </div>
+                        <div class="action-content">
+                            <span class="action-title">QUANTUM DUEL</span>
+                            <small class="action-desc">PvP Battle · 20 Energy</small>
+                            <div class="action-badge">
+                                <i class="fas fa-fire"></i> LIVE
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn quest" id="questBtn">
+                        <div class="action-glow"></div>
+                        <div class="action-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="action-content">
+                            <span class="action-title">STAR MISSIONS</span>
+                            <small class="action-desc">Daily Quests · 3 available</small>
+                            <div class="action-badge reward">
+                                <i class="fas fa-gem"></i> 250
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn leaderboard" id="leaderboardBtn">
+                        <div class="action-glow"></div>
+                        <div class="action-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="action-content">
+                            <span class="action-title">GALACTIC TOP</span>
+                            <small class="action-desc">Leaderboard · Weekly</small>
+                            <div class="action-badge">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn market" id="marketBtn">
+                        <div class="action-glow"></div>
+                        <div class="action-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="action-content">
+                            <span class="action-title">NEBULA MARKET</span>
+                            <small class="action-desc">Trade · Upgrade · Sell</small>
+                            <div class="action-badge hot">
+                                <i class="fas fa-bolt"></i> HOT
+                            </div>
+                        </div>
+                    </button>
+                </div>
+                
+                <div class="special-actions">
+                    <button class="special-btn tournament">
+                        <i class="fas fa-chess-queen"></i>
+                        <span>WEEKLY TOURNAMENT</span>
+                        <div class="prize-pool">
+                            <i class="fas fa-gem"></i> 5,000 Prize Pool
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="battle-screen" id="battleScreen" style="display: none;">
+                <div class="battle-header">
+                    <h3><i class="fas fa-crosshairs"></i> QUANTUM SHOWDOWN</h3>
+                    <div class="battle-timer">
+                        <i class="fas fa-clock"></i> 01:24
+                    </div>
+                </div>
+                
+                <div class="battle-arena">
+                    <div class="fighter player">
+                        <div class="fighter-card">
+                            <div class="fighter-frame elite">
+                                <div class="fighter-img" id="playerImage"></div>
+                            </div>
+                            <div class="fighter-info">
+                                <div class="fighter-name" id="playerName">Nebula Wraith</div>
+                                <div class="fighter-level">Lvl. 24</div>
+                            </div>
+                            <div class="fighter-hp">
+                                <div class="hp-label">QUANTUM INTEGRITY</div>
+                                <div class="hp-bar">
+                                    <div class="hp-fill" id="playerHp" style="width: 100%"></div>
+                                    <div class="hp-glow"></div>
+                                </div>
+                                <div class="hp-value">100%</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="vs-container">
+                        <div class="vs-circle">
+                            <span>VS</span>
+                            <div class="vs-glow"></div>
+                        </div>
+                        <div class="battle-mode">
+                            <i class="fas fa-random"></i> RANKED
+                        </div>
+                    </div>
+                    
+                    <div class="fighter enemy">
+                        <div class="fighter-card">
+                            <div class="fighter-frame">
+                                <div class="fighter-img" id="enemyImage"></div>
+                            </div>
+                            <div class="fighter-info">
+                                <div class="fighter-name" id="enemyName">Void Phantom</div>
+                                <div class="fighter-level">Lvl. 26</div>
+                            </div>
+                            <div class="fighter-hp">
+                                <div class="hp-label">DARK MATTER</div>
+                                <div class="hp-bar">
+                                    <div class="hp-fill" id="enemyHp" style="width: 100%"></div>
+                                </div>
+                                <div class="hp-value">100%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="battle-log" id="battleLog">
+                    <div class="log-entry">
+                        <span class="log-time">00:01</span>
+                        <span class="log-text">⚡ Quantum field stabilized...</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-time">00:03</span>
+                        <span class="log-text">🌌 Opponent detected: Void Phantom</span>
+                    </div>
+                    <div class="log-entry">
+                        <span class="log-time">00:05</span>
+                        <span class="log-text">🎯 Battle initialized. Prepare for combat!</span>
+                    </div>
+                </div>
+                
+                <div class="battle-controls">
+                    <button class="battle-btn attack">
+                        <i class="fas fa-bolt"></i>
+                        <span>QUANTUM STRIKE</span>
+                    </button>
+                    <button class="battle-btn special">
+                        <i class="fas fa-star"></i>
+                        <span>NOVA BURST</span>
+                        <div class="cooldown">2 turns</div>
+                    </button>
+                    <button class="battle-btn flee">
+                        <i class="fas fa-running"></i>
+                        <span>WARP OUT</span>
+                    </button>
+                </div>
+                
+                <button class="btn-back" id="backButton">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>RETURN TO HANGAR</span>
+                </button>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <div class="brand-text">
+                        <div class="brand-name">STELLAR ECHO</div>
+                        <div class="brand-tagline">Cosmic NFT Battle Arena</div>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#" class="footer-link">
+                        <i class="fab fa-telegram"></i>
+                        <span>Official Channel</span>
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fab fa-twitter"></i>
+                        <span>Twitter</span>
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fab fa-discord"></i>
+                        <span>Discord</span>
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fas fa-book"></i>
+                        <span>Whitepaper</span>
+                    </a>
+                </div>
+                
+                <div class="footer-info">
+                    <div class="network-status">
+                        <div class="status-indicator active"></div>
+                        <span>TON Network · Synchronized</span>
+                    </div>
+                    <div class="copyright">
+                        <i class="fas fa-copyright"></i> 2024 Stellar Echo. All cosmic rights reserved.
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
